@@ -24,12 +24,22 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Prepare project layout
+        run: |
+          mkdir -p build_root/app/src/main/java/com/minimal/music
+          cp .github/workflows/settings.gradle.kts build_root/
+          cp .github/workflows/build.gradle.kts build_root/
+          cp .github/workflows/gradle.properties build_root/
+          cp .github/workflows/app/build.gradle.kts build_root/app/
+          cp .github/workflows/app/app/src/main/AndroidManifest.xml build_root/app/src/main/
+          cp .github/workflows/app/app/src/main/app/src/main/java/com/minimal/music/MainActivity.kt build_root/app/src/main/java/com/minimal/music/
+
       - name: Build Debug APK
-        working-directory: .github/workflows
+        working-directory: build_root
         run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MinimalMusic-APK
-          path: .github/workflows/app/build/outputs/apk/debug/app-debug.apk
+          path: build_root/app/build/outputs/apk/debug/app-debug.apk
